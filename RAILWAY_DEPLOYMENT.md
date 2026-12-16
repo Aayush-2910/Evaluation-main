@@ -4,10 +4,13 @@
 
 ---
 
-## ✅ Files Created for Railway
+## ⚠️ IMPORTANT - Secrets Management
 
-1. `server/.env` - Environment variables with MongoDB connection
-2. `railway.json` - Railway deployment configuration
+**NEVER commit credentials to GitHub!**
+
+- MongoDB URI: Get fresh from MongoDB Atlas (don't share publicly)
+- JWT_SECRET: Keep secret in Railway env vars only
+- Use `server/.env` locally only (it's in .gitignore)
 
 ---
 
@@ -30,24 +33,19 @@ https://railway.app
 4. Click "Deploy"
 ```
 
-### Step 4: Configure Environment Variables
-Railway will prompt for environment variables:
+### Step 4: Configure Environment Variables in Railway
+After deployment, Railway will ask for environment variables:
 
 ```
-MONGO_URI
-mongodb+srv://aayushpandey00009_db_user:vm8bmjL06YOJtBkJ@cluster0.fbxtcbb.mongodb.net/vedaz-chat
+1. Go to your Railway project
+2. Click on Variables tab
+3. Add these variables (get MongoDB URI fresh from MongoDB Atlas):
 
-JWT_SECRET
-your-secret-key-at-least-32-characters-long-change-this-in-production-12345678
-
-JWT_EXPIRES_IN
-7d
-
-CLIENT_ORIGIN
-https://evaluation-main.vercel.app
+MONGO_URI → (Fresh URI from MongoDB Atlas - rotate password first!)
+JWT_SECRET → (Use a random 32+ character string)
+JWT_EXPIRES_IN → 7d
+CLIENT_ORIGIN → https://evaluation-main.vercel.app
 ```
-
-Or just add them in Railway dashboard after deployment.
 
 ### Step 5: Wait for Deployment
 - Railway will build and deploy
@@ -140,38 +138,6 @@ Takes 2-3 minutes
 
 ---
 
-## 📋 Environment Variables Reference
-
-### Server (.env)
-
-```
-MONGO_URI
-Your MongoDB Atlas connection string
-✅ Already have: mongodb+srv://...
-
-JWT_SECRET
-Random 32+ character string for token signing
-✅ Provided: your-secret-key-...
-
-JWT_EXPIRES_IN
-How long JWT tokens last
-✅ Already set: 7d
-
-CLIENT_ORIGIN
-Which frontend URLs can call this backend
-✅ Already set: http://localhost:5173, https://evaluation-main.vercel.app
-```
-
-### Frontend (.env / VITE_)
-
-```
-VITE_API_URL
-Where frontend finds the backend
-❌ Need to add in Vercel: https://your-railway-url.app
-```
-
----
-
 ## 🔧 Troubleshooting
 
 ### "Build Failed on Railway"
@@ -195,9 +161,10 @@ Check:
 ### "MongoDB connection failed"
 ```
 Check MONGO_URI:
-1. Is URL correct?
-2. Is database user created in MongoDB Atlas?
-3. Is IP whitelist configured?
+1. Use fresh URI from MongoDB Atlas
+2. Rotate password in MongoDB if old one was exposed
+3. Is database user created in MongoDB Atlas?
+4. Is IP whitelist configured?
 ```
 
 ### "CORS error"
@@ -245,11 +212,12 @@ After deployment:
 
 ## 🎯 Next Steps
 
-1. Deploy backend to Railway (this guide)
-2. Add backend URL to Vercel env vars
-3. Test signup works
-4. Record demo video
-5. Submit deliverables
+1. Rotate MongoDB password (URGENT)
+2. Deploy backend to Railway
+3. Add backend URL to Vercel env vars
+4. Test signup works
+5. Record demo video
+6. Submit deliverables
 
 ---
 
@@ -270,12 +238,14 @@ curl https://vedaz-api-production-xxxx.up.railway.app/api/auth/me
 
 ## ✅ Deployment Checklist
 
+- [ ] MongoDB password rotated (URGENT)
+- [ ] Fresh MongoDB URI obtained
 - [ ] Railway account created
 - [ ] Repository connected to Railway
 - [ ] Build successful
-- [ ] Backend URL obtained
 - [ ] Environment variables set in Railway
 - [ ] MongoDB connection working
+- [ ] Backend URL obtained
 - [ ] VITE_API_URL added to Vercel
 - [ ] Vercel redeployed
 - [ ] Signup works ✅
